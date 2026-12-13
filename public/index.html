@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Ticket Price Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Event Ticket Price Calculator</h1>
+    <a href="/">Calculator</a> | <a href="/about">About</a>
+  </header>
+
+  <main>
+    {{errorBox}}
+    <form method="POST" action="/calculate">
+      <div class="field">
+        <label for="basePrice">Base ticket price (KZT)</label>
+        <input id="basePrice" name="basePrice" type="number" required min="0" max="1000000" step="0.01" value="{{basePrice}}">
+        <p class="error">{{basePriceError}}</p>
+      </div>
+
+      <div class="field">
+        <label for="quantity">Number of tickets</label>
+        <input id="quantity" name="quantity" type="number" required min="1" max="1000" step="1" value="{{quantity}}">
+        <p class="error">{{quantityError}}</p>
+      </div>
+
+      <div class="field">
+        <label for="buyerType">Buyer type</label>
+        <select id="buyerType" name="buyerType" required>
+          <option value="regular" {{regularSelected}}>Regular</option>
+          <option value="student" {{studentSelected}}>Student (-20%)</option>
+          <option value="senior" {{seniorSelected}}>Senior (-30%)</option>
+        </select>
+        <p class="error">{{buyerTypeError}}</p>
+      </div>
+
+      <div class="field">
+        <label for="daysBefore">Days before the event</label>
+        <input id="daysBefore" name="daysBefore" type="number" required min="0" max="3650" step="1" value="{{daysBefore}}">
+        <p class="error">{{daysBeforeError}}</p>
+      </div>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <p class="hint">Early bird: -15% if you buy 30 or more days before the event. Group of 10+ tickets: extra -10%. Service fee: 5%.</p>
+  </main>
+
+  <footer>{{footer}}</footer>
+</body>
+</html>

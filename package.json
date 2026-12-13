@@ -1,0 +1,14 @@
+{
+  "name": "wt2-event-ticketing-yoursurname",
+  "version": "1.0.0",
+  "description": "WT2 Assignment 1 - Variant 5 - Event Ticketing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "author": "Your Full Name (YOUR_STUDENT_ID)",
+  "license": "ISC",
+  "dependencies": {}
+}
